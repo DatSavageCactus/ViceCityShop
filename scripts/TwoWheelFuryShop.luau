@@ -1,4 +1,4 @@
--- Two Wheel Fury shop 1.0.0 by DatSavageCactus (VISE, GTA VI 1.0.2.1, offline story mode)
+-- Two Wheel Fury shop 1.0.1 by DatSavageCactus (VISE, GTA VI 1.0.2.1, offline story mode)
 -- Copyright (c) 2026 DatSavageCactus. MIT License.
 --
 -- Walk up to the counter in the Two Wheel Fury office, hold LT to focus on the clerk (right mouse button) and press Y: a store
@@ -620,7 +620,7 @@ local function draw()
     end
     x += 48
     for i, name in tabs do
-        local w = Draw.measure(name, size, face, 0.5) + 32
+        local w = Draw.measure("RMB", size, face, 0.5) + 32
         local ink = if i == tab then INK else WHITE
         if i == tab then
             Draw.rect(x, 79, w, 36, WHITE)
@@ -774,7 +774,7 @@ end
 local function serving(): boolean
     return ready() and at_counter and (not manned() or focus_t > 0)
 end
-local hinted = false
+local hinted: boolean? = nil -- what the log was told: Y is shown, or LT is asked for
 local function focus(dt: number)
     local p = ped
     local x, y = nil :: number?, 0
@@ -783,7 +783,7 @@ local function focus(dt: number)
     end
     at_counter = x ~= nil and math.sqrt((x - TILL[1]) ^ 2 + (y - clerk_y) ^ 2) < REACH
     if not at_counter or not manned() then
-        focus_t, hinted = 0, false
+        focus_t, hinted = 0, nil
         return
     end
     local input = vise.input
@@ -791,16 +791,16 @@ local function focus(dt: number)
         focus_t = 0.25
         if held(input.pad_just_pressed, "Y") then
             show()
+            return
         end
-        return
+    else
+        focus_t -= dt
     end
-    focus_t -= dt
-    if focus_t > 0 then
-        return
-    end
-    if not hinted then
-        hinted = true
-        log("asks for LT")
+    -- While he is focused on, the game shows its own talk menu and not our prompt. So the button is drawn here.
+    local browse = focus_t > 0
+    if browse ~= hinted then
+        hinted = browse
+        log(if browse then "shows Y" else "asks for LT")
     end
     look_screen(dt)
     Input.poll(dt)
@@ -811,16 +811,22 @@ local function focus(dt: number)
     local face = "condensed"
     local size = Draw.cap_size(17, face)
     local pad = Input.device() == "pad"
-    local wide = Draw.measure("FOCUS", size, face, 0.4)
-    local key = if pad then 44 else Draw.measure("RMB", size, face, 0.4)
+    if browse and not pad then
+        return -- Y is the controller's
+    end
+    local what = if browse then "BROWSE" else "FOCUS"
+    local wide = Draw.measure(what, size, face, 0.4)
+    local key = if pad then (if browse then 28 else 44) else Draw.measure("RMB", size, face, 0.4)
     local left = cx - (key + 12 + wide) / 2
     Draw.begin_frame(dt)
-    if pad then
+    if browse then
+        Draw.icon("btn_y", left, cy - 14, 28, 28, WHITE)
+    elseif pad then
         Draw.icon("btn_lt", left, cy - 13, 44, 26, WHITE)
     else
         Draw.text("RMB", left, cy - 8, { size = size, face = face, color = WHITE, capline = true, tracking = 0.4, shadow = true })
     end
-    Draw.text("FOCUS", left + key + 12, cy - 8, { size = size, face = face, color = WHITE, capline = true, tracking = 0.4, shadow = true })
+    Draw.text(what, left + key + 12, cy - 8, { size = size, face = face, color = WHITE, capline = true, tracking = 0.4, shadow = true })
     Draw.end_frame()
 end
 
@@ -924,4 +930,4 @@ end)
 vise.exports.provide("twfshop.here", function(): boolean -- ViceCityHelmets then only lists what was taken here
     return true
 end)
-log("1.0.0 ready")
+log("1.0.1 ready")
