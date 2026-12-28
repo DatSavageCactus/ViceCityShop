@@ -1,0 +1,44 @@
+# ViceCityShop
+
+> **You need [ViceCityHelmets](https://github.com/DatSavageCactus/ViceCityHelmets) 1.0.0 as well.** Install it first. Without it the counter opens, but helmets and GoPro both say "Not installed" and there is nothing to take.
+
+**A helmet and GoPro counter at Two Wheel Fury for GTA VI on PC.** By DatSavageCactus.
+
+This is version 1.0.0, for offline story mode.
+
+## What it does
+
+- **Two Wheel Fury sells helmets.** Walk up to the counter, hold LT at the clerk and press Y (right mouse button on a keyboard, then the key it shows). Point at a helmet to try it on, take it to keep it.
+- **38 helmets,** 19 for Jason and 19 for Lucia, and a GoPro for the top or either side of your helmet.
+- **What you take is yours.** It's in the wardrobe from then on, for each character on their own. Both start with a matte black sport helmet. Pick one you own at the counter to swap to it.
+- **The shop looks the part,** with helmets and cameras on the counter, the shelf and the walls.
+
+Everything is free for now.
+
+## Requirements
+
+- GTA VI 1.0.2.1. Other versions aren't supported.
+- **[ViceCityHelmets](https://github.com/DatSavageCactus/ViceCityHelmets) 1.0.0,** and everything it needs: VISE 1.0.1 with its `scripts\lib` files, and ViceHook. Its page has the links.
+
+It has only been played on Linux with VODKA 0.9.2.
+
+## Install
+
+1. Close the game, back up your saves and install ViceCityHelmets.
+2. Download the zip from [Releases](https://github.com/DatSavageCactus/ViceCityShop/releases) and extract it into the folder that holds `vodka.exe`, so its `scripts` folder merges with yours.
+3. Start the game. `vise.log` should say `Two Wheel Fury shop: 1.0.0 ready`.
+
+## Removing it
+
+Delete `scripts\TwoWheelFuryShop.luau`. ViceCityHelmets then lists every helmet in the wardrobe.
+
+## If something is wrong
+
+- **"Not installed" in the menu:** ViceCityHelmets is missing or didn't start.
+- **The counter doesn't answer:** it closes while you're wanted, in a vehicle, or if the clerk ran off. Look for `Two Wheel Fury shop` in `vise.log`.
+
+## Credits and license
+
+MIT License, see [LICENSE](LICENSE). Helmet names and hashes come from [Kerosene](https://github.com/ACDevkit/Kerosene) (MIT). It runs on [VISE](https://github.com/letilav0/VISE). Thank you.
+
+This is a fan project. It isn't made or endorsed by Rockstar Games, Take-Two or GoPro.
