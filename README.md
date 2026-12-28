@@ -33,6 +33,10 @@ It has only been played on Linux with VODKA 0.9.2.
 
 Delete `scripts\TwoWheelFuryShop.luau`. ViceCityHelmets then lists every helmet in the wardrobe.
 
+## Known issues, to be fixed later
+
+- No "press Y" hint shows when you focus on the clerk with LT. Press Y anyway and the shop opens.
+
 ## If something is wrong
 
 - **"Not installed" in the menu:** ViceCityHelmets, or ViceCityGoPros on the GoPros page, is missing or didn't start.
