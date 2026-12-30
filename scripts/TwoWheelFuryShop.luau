@@ -1,4 +1,4 @@
--- Two Wheel Fury shop 1.0.2 by DatSavageCactus (VISE, GTA VI 1.0.2.1, offline story mode)
+-- Two Wheel Fury shop 1.0.3 by DatSavageCactus (VISE, GTA VI 1.0.2.1, offline story mode)
 -- Copyright (c) 2026 DatSavageCactus. MIT License.
 --
 -- Walk up to the counter in the Two Wheel Fury office, hold LT to focus on the clerk (right mouse button) and press Y: a store
@@ -924,4 +924,4 @@ end)
 vise.exports.provide("twfshop.here", function(): boolean -- ViceCityHelmets then only lists what was taken here
     return true
 end)
-log("1.0.2 ready")
+log("1.0.3 ready")
